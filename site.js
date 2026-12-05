@@ -1,3 +1,8 @@
+const fontAwesomeStylesheet = document.createElement("link");
+fontAwesomeStylesheet.rel = "stylesheet";
+fontAwesomeStylesheet.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css";
+document.head.append(fontAwesomeStylesheet);
+
 const photo = (id, w = 1100) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=82`;
 const businessPhone = "+8801996107252";
 const formattedBusinessPhone = "+880 1996 107252";
@@ -67,7 +72,31 @@ function header() {
   return `<header class="site-header"><div class="nav-shell"><a class="brand" href="index.html" aria-label="Building Design & Architects home"><img src="logoFinal.png" alt="Building Design & Architects"></a><nav class="nav-links" id="primary-nav" aria-label="Main navigation">${links.map(([name, href]) => `<a href="${href}" ${page === href ? 'class="active" aria-current="page"' : ""}>${name}</a>`).join("")}</nav><a class="button nav-quote" href="contact.html">Get a Quote <span>↗</span></a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button></div></header>`;
 }
 function footer() {
-  return `<footer class="site-footer"><div class="footer-grid"><div class="footer-about"><a href="index.html"><img class="footer-logo" src="logoFinal.png" alt="Building Design & Architects"></a><p>Thoughtful design for a more meaningful built environment. A studio committed to clear ideas, careful collaboration and lasting places.</p><div class="socials"><a href="https://www.instagram.com/" aria-label="Instagram">ig</a><a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a><a href="https://www.facebook.com/" aria-label="Facebook">f</a></div></div><div class="footer-col"><h3>Explore</h3><a href="about.html">About Us</a><a href="projects.html">Projects</a><a href="team.html">Our Team</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a></div><div class="footer-col"><h3>Expertise</h3><a href="services.html">Architectural Design</a><a href="services.html">Residential Design</a><a href="services.html">Interior Design</a><a href="services.html">3D Visualization</a><a href="service-details.html">View All Services</a></div><div class="footer-col"><h3>Start a Conversation</h3><p>Phone and email details to be added.</p><p>Office address to be confirmed.</p><a href="contact.html">Make an enquiry ↗</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Building Design & Architects. All rights reserved.</span><span>Designed with intention.</span></div></footer><div class="floating-actions" aria-label="Quick links"><a class="floating-whatsapp" href="https://wa.me/?text=Hello%2C%20I%27d%20like%20to%20discuss%20an%20architecture%20project." target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.86 9.86 0 0 0-8.42 15l-1.3 4.74 4.85-1.27A9.93 9.93 0 1 0 12.04 2Zm0 17.96a8.07 8.07 0 0 1-4.1-1.12l-.3-.18-2.88.76.77-2.8-.2-.3a8.03 8.03 0 1 1 6.71 3.64Zm4.42-6.02c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.52.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></a><button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button></div>`;
+  return `<footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="index.html"><img class="footer-logo" src="logoFinal.png" alt="Building Design & Architects"></a>
+        <p>Thoughtful design for a more meaningful built environment. A studio committed to clear ideas, careful collaboration and lasting places.</p>
+        <div class="socials">
+          <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="https://www.tiktok.com/" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          <a href="https://x.com/" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="https://www.pinterest.com/" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h3>Explore</h3><a href="about.html">About Us</a><a href="projects.html">Projects</a><a href="team.html">Our Team</a><a href="blog.html">Journal</a><a href="contact.html">Contact</a></div>
+      <div class="footer-col"><h3>Expertise</h3><a href="services.html">Architectural Design</a><a href="services.html">Residential Design</a><a href="services.html">Interior Design</a><a href="services.html">3D Visualization</a><a href="service-details.html">View All Services</a></div>
+      <div class="footer-col"><h3>Start a Conversation</h3><p>Phone and email details to be added.</p><p>Office address to be confirmed.</p><a href="contact.html">Make an enquiry ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© ${new Date().getFullYear()} Building Design & Architects. All rights reserved.</span><span>Designed with intention.</span></div>
+  </footer>
+  <div class="floating-actions" aria-label="Quick links">
+    <a class="floating-whatsapp" href="https://wa.me/?text=Hello%2C%20I%27d%20like%20to%20discuss%20an%20architecture%20project." target="_blank" rel="noreferrer" aria-label="Contact us on WhatsApp"><span class="action-label">WhatsApp</span><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.86 9.86 0 0 0-8.42 15l-1.3 4.74 4.85-1.27A9.93 9.93 0 1 0 12.04 2Zm0 17.96a8.07 8.07 0 0 1-4.1-1.12l-.3-.18-2.88.76.77-2.8-.2-.3a8.03 8.03 0 1 1 6.71 3.64Zm4.42-6.02c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.52.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></span></a>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top"><span class="action-label">Back to top</span><span class="action-icon">↑</span></button>
+  </div>`;
 }
 function imageCard(item, i) {
   const [name, type, locationText, key] = item;
@@ -246,7 +275,7 @@ function setupFloatingActions() {
   imo.href = "imo://";
   imo.title = "Open IMO";
   imo.setAttribute("aria-label", "Open IMO Messenger");
-  imo.innerHTML = '<img class="imo-icon" src="imo-icon-transparent.png" alt="">';
+  imo.innerHTML = '<span class="action-label">IMO</span><span class="action-icon"><img class="imo-icon" src="imo-icon-transparent.png" alt=""></span>';
   actions.insertBefore(imo, button);
   const updateVisibility = () => button.classList.toggle("visible", window.scrollY > 320);
   updateVisibility();
